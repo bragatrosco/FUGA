@@ -1,0 +1,39 @@
+{
+  "widget": "WBP_InvestigacaoRaspador",
+  "ator": "BP_RaspadorCura",
+  "evento": "InvestigarRaspador",
+  "proximidade": "RaspadorProximo",
+  "conclusao": "InvestigacaoRegistro003Concluida",
+  "saveGame": "Registro003Concluido",
+  "titulo": "O RASPADOR — UMA FERRAMENTA, MUITOS SABERES",
+  "narrativa": [
+    "Depois de permanecer nas formas, o açúcar precisava passar por outras etapas de trabalho antes de ser comercializado.",
+    "Ferramentas manuais, como raspadores, podiam auxiliar na retirada de partes indesejadas ou na limpeza de superfícies durante o beneficiamento.",
+    "Esse trabalho exigia experiência: observar a consistência, reconhecer diferenças na qualidade do açúcar e utilizar os instrumentos adequadamente.",
+    "Nos engenhos coloniais, grande parte desse conhecimento era desenvolvida e aplicada por trabalhadores escravizados, cujas contribuições frequentemente foram omitidas dos registros escritos."
+  ],
+  "pergunta": "O que o uso de uma ferramenta como o raspador nos permite compreender sobre a produção açucareira colonial?",
+  "alternativas": [
+    {
+      "id": "A",
+      "texto": "A ferramenta fazia todo o trabalho sozinha.",
+      "devolutiva": "O raspador auxiliava no trabalho manual. Quem o usava precisava observar a consistência do açúcar e saber como manejar a ferramenta. Tente novamente."
+    },
+    {
+      "id": "B",
+      "texto": "A produção dependia de conhecimentos e habilidades dos trabalhadores.",
+      "devolutiva": "Correto. O beneficiamento do açúcar exigia prática, observação e domínio das ferramentas. O Registro 003 foi adicionado ao Diário."
+    },
+    {
+      "id": "C",
+      "texto": "Somente os proprietários conheciam as técnicas de produção.",
+      "devolutiva": "Trabalhadores escravizados também desenvolviam e aplicavam conhecimentos especializados. Os documentos coloniais muitas vezes davam mais atenção aos proprietários. Tente novamente."
+    }
+  ],
+  "respostaCorreta": "B",
+  "diario": {
+    "titulo": "REGISTRO 003 — O RASPADOR",
+    "descoberta": "O beneficiamento do açúcar envolvia ferramentas manuais e conhecimentos técnicos. Trabalhadores escravizados desempenhavam atividades especializadas, mas não controlavam livremente seu trabalho nem a riqueza produzida.",
+    "reflexao": "Por que os documentos coloniais frequentemente destacavam os proprietários dos engenhos, enquanto os conhecimentos dos trabalhadores recebiam pouca atenção?"
+  }
+}
