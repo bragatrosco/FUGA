@@ -1,0 +1,25 @@
+RESULTADO GLOBAL
+============================================================
+Trajetorias aprovadas: 6 / 6
+Saturacao antiga: 66 / 66
+Saturacao nova: 66 / 66
+Monotonas: 6 / 6
+Ancoras exatas: 6 / 6
+Extremos exatos: 6 / 6
+Retornos exatos: 6 / 6
+Avaliacoes geometricas: 138
+Residual lateral (cm3): 9.801492950600732e-09
+Residual global (cm3): 1.8404548718375935e-08
+Angulo maximo: 88.68142958077576
+Erro retorno (mm): 0.0
+Diferenca entre funcoes (mm): 2.2358731194680432
+Cache preservado: True
+Entradas no cache: 6
+Novas calibracoes: 0
+Motor anterior: PRESERVADO
+Shape keys preservadas: 246
+Geometria modificada: NAO
+Arquivos modificados: NAO
+Tempo total (s): 59.78
+SATURACAO GEOMETRICA: OK
+============================================================
