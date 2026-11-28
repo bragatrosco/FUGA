@@ -1,0 +1,20 @@
+RESULTADO GLOBAL
+============================================================
+Bloqueios preventivos: 2 / 2
+Novas calibracoes: 2 / 2
+Reutilizacoes: 2 / 2
+Motor integrado: 2 / 2
+Repeticoes exatas: 2 / 2
+Calibracao desnecessaria: True
+Avaliacoes de calibracao: 39
+Entradas anteriores: 4
+Entradas atuais: 6
+Capacidade: 64
+Descartes adicionais: 0
+Cache experimental: PRESERVADO
+Shape keys preservadas: 246
+Geometria modificada: NAO
+Arquivos modificados: NAO
+Tempo total (s): 17.926
+CALIBRACAO SOB DEMANDA: OK
+============================================================
