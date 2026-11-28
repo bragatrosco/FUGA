@@ -1,0 +1,21 @@
+RESULTADO GLOBAL
+============================================================
+Criterios aprovados: 6 / 6
+Limites aprovados: 14 / 14
+Amostras principais: 14014
+Amostras entre limites: 101101
+Excesso maximo: 0.0
+Regressao maxima: 0.0
+Erro extremo: 0.0
+Erro inversao: 0.0
+Invalidos rejeitados: 8 / 8
+Motor anterior: PRESERVADO
+Cache operacional: PRESERVADO
+Shape keys preservadas: 246
+Calibracoes executadas: 0
+Avaliacoes geometricas: 0
+Geometria modificada: NAO
+Arquivos modificados: NAO
+Tempo total (s): 0.102
+AUDITORIA DA SATURACAO: OK
+============================================================
