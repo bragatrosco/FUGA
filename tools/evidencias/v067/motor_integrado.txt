@@ -1,0 +1,21 @@
+RESULTADO GLOBAL
+============================================================
+Neutros: 4 / 4
+Diretos: 12 / 12
+Calibrados: 12 / 12
+Equivalencias exatas: 12 / 12
+Bloqueios seguros: 2 / 2
+Invalidos rejeitados: 5 / 5
+Erro geometrico (mm): 0.0
+Erro prioritario: 0.0
+Residual lateral (cm3): 6.745613845282605e-09
+Residual global (cm3): 9.568734693488068e-09
+Entradas no cache: 4
+Novas calibracoes: 0
+Motores anteriores: PRESERVADOS
+Shape keys preservadas: 246
+Geometria modificada: NAO
+Arquivos modificados: NAO
+Tempo total (s): 12.861
+MOTOR INTEGRADO DE ASSIMETRIA: OK
+============================================================
