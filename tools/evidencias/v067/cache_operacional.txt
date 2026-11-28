@@ -1,0 +1,25 @@
+RESULTADO GLOBAL
+============================================================
+Testes aprovados: 20 / 20
+Testes seguros: 20 / 20
+Equivalencias exatas: 20 / 20
+Erro geometrico maximo (mm): 0.0
+Erro prioritario: 0.0
+Residual lateral (cm3): 6.745830560817012e-09
+Residual global (cm3): 9.568734693488068e-09
+Cache hits adicionais: 20
+Cache misses adicionais: 1
+Cache miss seguro: True
+Invalidos rejeitados: 5 / 5
+Entradas preservadas: 4
+Descartes: 0
+Tempo medio (s): 0.4161940550024156
+Tempo maximo (s): 0.45788030000403523
+Calibracoes reexecutadas: 0
+Motor experimental: PRESERVADO
+Shape keys preservadas: 246
+Geometria modificada: NAO
+Arquivos modificados: NAO
+Tempo total (s): 16.801
+CACHE OPERACIONAL: OK
+============================================================
