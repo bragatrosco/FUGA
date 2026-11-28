@@ -1,0 +1,14 @@
+PASS Referencia inicial vazia
+PASS Interacao longe nao abre a porta
+PASS Zona detecta Pawn
+PASS Entrada fisica registra PortaProxima
+PASS IA_Interact Started abre a porta
+PASS Timeline chega a 90 graus
+PASS Segunda interacao fecha a porta
+PASS Timeline volta a zero graus
+PASS Outro ator nao substitui referencia
+PASS Saida de um componente mantem referencia se personagem permanece
+PASS Saida fisica limpa PortaProxima
+PASS Entrada em outra porta troca referencia
+PASS Saida da porta anterior preserva porta atual
+FAILURES=0
