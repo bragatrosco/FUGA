@@ -17,3 +17,9 @@ O projeto usa o snapshot verificado, o `.blend` final, o ZIP do add-on e o perfi
 `restaurar_shape_key.py` cria a cena final a partir do backup e executa o catálogo legado. `iniciar_fuga_final.py` instala e vincula o add-on ao arquivo final. O código pressupõe os módulos e inventários do snapshot e os relatórios locais de validação.
 
 Na cópia final, a shape key preexistente `FUGA_V067_Assimetria_Anatomica` ficou com valor zero para reproduzir a referência histórica. A geometria e as coordenadas das shape keys preexistentes foram preservadas durante a aplicação e o encerramento. A cena de origem foi preservada por SHA-256.
+
+## Painel de anatomia mamária
+
+O perfil do projeto carrega os painéis originais V0.6.6 em conjunto com a extensão V0.6.7. O painel **Anatomia mamária** oferece 12 controles de forma e tórax e seis de assimetria. Os operadores usam as transações recuperadas, com validação geométrica e restauração de referência. A configuração testada alterou somente o laboratório e preservou o objeto `Human`.
+
+Para remontar o ZIP final, reúna os três módulos da instalação original local em `studio_original` (`__init__.py`, `cilios.py` e `sobrancelhas.py`). O inicializador instala os dois módulos no perfil dedicado e abre a aba **FUGA**.

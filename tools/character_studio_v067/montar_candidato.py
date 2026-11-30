@@ -35,6 +35,7 @@ def main():
         "__init__.py": "addon_init.py",
         **{file: file for file in (
             "unified_array_restorer.py", "namespace_complementar.py", "integracao_privada.py",
+            "painel_anatomia.py",
             "config_C4323.json", "validation_C4323_isolada.json",
             "validation_namespace_isolada.json", "validation_funcoes_isolada.json",
         )},
@@ -59,18 +60,23 @@ def main():
                 or digest(ROOT / final["blend"]) != final["blend_sha256"]):
             raise RuntimeError("Restauracao final sem validacao integral")
         inputs["validation_restauracao_final.json"] = "validation_restauracao_final.json"
+        for file in ("__init__.py", "cilios.py", "sobrancelhas.py"):
+            inputs[f"fuga_character_studio/{file}"] = f"studio_original/{file}"
+
+    def zip_path(target):
+        return target if "/" in target else f"{name}/{target}"
     with ZipFile(partial, "w", ZIP_DEFLATED) as bundle:
         for target, source in inputs.items():
             data = (ROOT / source).read_bytes()
             if target.endswith(".py"):
                 compile(data, target, "exec")
-            entry = ZipInfo(f"{name}/{target}")
+            entry = ZipInfo(zip_path(target))
             bundle.writestr(entry, data, compress_type=ZIP_DEFLATED)
     with ZipFile(partial) as bundle:
         if bundle.testzip() is not None:
             raise RuntimeError("ZIP corrompido")
         for target, source in inputs.items():
-            if hashlib.sha256(bundle.read(f"{name}/{target}")).hexdigest() != digest(ROOT / source):
+            if hashlib.sha256(bundle.read(zip_path(target))).hexdigest() != digest(ROOT / source):
                 raise RuntimeError(f"Arquivo divergente no ZIP: {target}")
     partial.replace(archive)
     write_json(ROOT / f"checkpoint_{label}.json", {

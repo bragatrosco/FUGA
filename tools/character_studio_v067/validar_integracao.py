@@ -19,7 +19,7 @@ from unified_array_restorer import UnifiedArrayRestorer
 from verificar_snapshot import ROOT, SNAPSHOT, digest, write_json
 
 
-def run(report, checkpoint, test_engine=False, legacy_key=None):
+def run(report, checkpoint, test_engine=False, legacy_key=None, panel_functions=None):
     manifest = json.loads((ROOT / "snapshot_sha256.json").read_text(encoding="utf-8"))
 
     def verify(relative, expected=None):
@@ -258,6 +258,9 @@ def run(report, checkpoint, test_engine=False, legacy_key=None):
     report["celulas_vinculadas"] = len(context.celulas_preenchidas)
     report["celulas_protegidas"] = []
     report["funcoes_bloqueadas"] = []
+    if panel_functions is not None:
+        panel_functions.update(anatomia=function_loader.funcoes["obj_27104"],
+                               assimetria=function_loader.funcoes["obj_28518"])
     return (*runtime, function_loader.funcoes["obj_1"], function_loader.funcoes["obj_45"])
 
 

@@ -12,6 +12,7 @@ bl_info = {
 import bpy
 import json
 from pathlib import Path
+from . import painel_anatomia
 
 
 _REPORT = Path(__file__).with_name("validation_integracao_privada.json")
@@ -34,16 +35,20 @@ _viewport_3d = False
 _legacy = None
 
 
-def attach_legacy(key, visualize):
+def attach_legacy(key, visualize, transaction=None, asymmetry=None):
     global _legacy
-    _legacy = (bpy.data.filepath, key.as_pointer(), visualize)
+    _legacy = (key.id_data.as_pointer(), key.as_pointer(), visualize)
+    if transaction is not None:
+        painel_anatomia.bind(transaction, legacy_key, set_preview, asymmetry)
 
 
 def legacy_key(context):
-    if _legacy is None or _legacy[0] != bpy.data.filepath or context.scene is None:
+    if _legacy is None or context.scene is None:
         return None
     lab = context.scene.objects.get("FUGA_Human_Laboratorio_V067")
     if lab is None or lab.type != "MESH" or lab.data.shape_keys is None:
+        return None
+    if lab.data.shape_keys.as_pointer() != _legacy[0]:
         return None
     key = lab.data.shape_keys.key_blocks.get("FUGA_V067_Visualizacao_Temporaria")
     return key if key is not None and key.as_pointer() == _legacy[1] else None
@@ -376,7 +381,8 @@ class FUGA_PT_recovery(bpy.types.Panel):
     def draw(self, context):
         if _INTEGRATED:
             self.layout.label(text="A3, Namespace e caches validados")
-            self.layout.label(text="Visualização histórica restaurada" if _legacy else
+            self.layout.label(text="Visualização histórica restaurada" if legacy_key(context) else
+                              "Visualização histórica sem vínculo com a cena" if _legacy else
                               "Visualizacao historica protegida")
             if _PREVIEW:
                 if _live is not None:
@@ -416,6 +422,7 @@ def register():
     bpy.utils.register_class(FUGA_OT_toggle_preview_space)
     bpy.utils.register_class(FUGA_OT_apply_history)
     bpy.utils.register_class(FUGA_PT_recovery)
+    painel_anatomia.register()
 
 
 def unregister():
@@ -426,6 +433,7 @@ def unregister():
     _history, _history_items, _history_base, _history_selected = {}, [], None, None
     _lab, _lab_edges, _viewport_3d = None, None, False
     _legacy = None
+    painel_anatomia.unregister()
     bpy.utils.unregister_class(FUGA_PT_recovery)
     bpy.utils.unregister_class(FUGA_OT_live_projection)
     bpy.utils.unregister_class(FUGA_OT_historical_preview)

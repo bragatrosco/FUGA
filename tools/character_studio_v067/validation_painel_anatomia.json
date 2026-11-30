@@ -1,0 +1,14 @@
+{
+  "aprovada": true,
+  "perfil_dedicado": true,
+  "preferencia_ja_ativa": true,
+  "sha256_zip": "9f33df2bbe1b9e2d5269128f55bb4562e9e0a1fc2ec61e9bb71cbb032dcf2d73",
+  "aplicacao_e_restauracao": true,
+  "assimetria_testada": true,
+  "controles_mamarios_testados": 12,
+  "celulas_vinculadas": 491,
+  "configuracoes": 33,
+  "blend_sha256": "df1a08a1f7503e3e674e881de43e4aa652852ae81caaebd26e3e34eb69ce18db",
+  "painel_registrado": true,
+  "painel_original_registrado": true
+}
