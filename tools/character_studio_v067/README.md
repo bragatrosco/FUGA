@@ -23,3 +23,5 @@ Na cópia final, a shape key preexistente `FUGA_V067_Assimetria_Anatomica` ficou
 O perfil do projeto carrega os painéis originais V0.6.6 em conjunto com a extensão V0.6.7. O painel **Anatomia mamária** oferece 12 controles de forma e tórax e seis de assimetria. Os operadores usam as transações recuperadas, com validação geométrica e restauração de referência. A configuração testada alterou somente o laboratório e preservou o objeto `Human`.
 
 Para remontar o ZIP final, reúna os três módulos da instalação original local em `studio_original` (`__init__.py`, `cilios.py` e `sobrancelhas.py`). O inicializador instala os dois módulos no perfil dedicado e abre a barra lateral, onde fica a aba **FUGA**.
+
+Os controles trabalham sobre a malha selecionada. O teste confirmou alteração em 467 vértices visíveis de `Human` e preservação do laboratório. A transferência requer a mesma topologia indexada MPFB e grava o efeito em uma shape key dedicada. O valor de volume 0,931 foi bloqueado pelo motor e deixou a malha visível intacta.

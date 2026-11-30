@@ -259,8 +259,49 @@ def run(report, checkpoint, test_engine=False, legacy_key=None, panel_functions=
     report["celulas_protegidas"] = []
     report["funcoes_bloqueadas"] = []
     if panel_functions is not None:
-        panel_functions.update(anatomia=function_loader.funcoes["obj_27104"],
-                               assimetria=function_loader.funcoes["obj_28518"])
+        from contextlib import contextmanager
+        reference = bpy.data.objects["Human"]
+        lab = bpy.data.objects["FUGA_Human_Laboratorio_V067"]
+        cells = {}
+        for fn in function_loader.funcoes.values():
+            for name, cell in zip(fn.__code__.co_freevars, fn.__closure__ or ()):
+                if name not in ("lab", "human"):
+                    continue
+                try:
+                    original = cell.cell_contents
+                except ValueError:
+                    continue
+                if isinstance(original, bpy.types.Object) and original == (lab if name == "lab" else reference):
+                    cells[id(cell)] = (name, cell, original)
+
+        @contextmanager
+        def selected_target(target):
+            comparison = lab if target == reference else reference
+            try:
+                for name, cell, _ in cells.values():
+                    cell.cell_contents = target if name == "lab" else comparison
+                yield
+            finally:
+                for _, cell, original in cells.values():
+                    cell.cell_contents = original
+
+        from transferir_anatomia import transfer
+
+        def scoped(ref, asymmetry=False):
+            engine = function_loader.funcoes[ref]
+
+            def direct(target, **values):
+                with selected_target(target):
+                    return engine(**values)
+
+            def apply(target, **values):
+                if target == lab:
+                    return direct(target, **values)
+                return transfer(target, lab, direct, values, asymmetry)
+
+            return apply
+
+        panel_functions.update(anatomia=scoped("obj_27104"), assimetria=scoped("obj_28518", asymmetry=True))
     return (*runtime, function_loader.funcoes["obj_1"], function_loader.funcoes["obj_45"])
 
 

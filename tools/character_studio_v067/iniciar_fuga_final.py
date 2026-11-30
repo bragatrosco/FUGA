@@ -140,6 +140,7 @@ def main():
                     or preserved_state(lab, human) != before):
                 raise RuntimeError("Retorno a referencia neutra falhou")
             status["aplicacao_e_restauracao"] = True
+            bpy.context.view_layer.objects.active = lab
             settings = bpy.context.scene.fuga_v067_breasts
             settings.assimetria_projecao = 0.1
             asymmetry_key = lab.data.shape_keys.key_blocks["FUGA_V067_Assimetria_Anatomica"]
@@ -162,12 +163,46 @@ def main():
             }.items():
                 setattr(settings, name, value)
             with bpy.context.temp_override(area=area, region=region):
+                before_display = addon.painel_anatomia.displayed_coordinates(lab, bpy.context)
                 custom = bpy.ops.fuga.apply_breast_anatomy_v067()
-                if custom != {"FINISHED"} or preserved_state(lab, human)[0] == before[0]:
+                after_display = addon.painel_anatomia.displayed_coordinates(lab, bpy.context)
+                if (custom != {"FINISHED"} or np.array_equal(before_display, after_display)
+                        or bpy.context.view_layer.objects.active != lab):
                     raise RuntimeError("Controles mamarios nao produziram mudanca")
                 neutral = bpy.ops.fuga.apply_breast_anatomy_v067(neutral=True)
                 if neutral != {"FINISHED"} or preserved_state(lab, human)[1] != before[1]:
                     raise RuntimeError("Restauracao mamaria falhou ou Human foi alterado")
+                settings.volume = 0.931
+                visible_before = addon.painel_anatomia.displayed_coordinates(lab, bpy.context)
+                try:
+                    volume_test = bpy.ops.fuga.apply_breast_anatomy_v067()
+                    volume_message = None
+                except RuntimeError as exc:
+                    volume_test = {"CANCELLED"}
+                    volume_message = str(exc).strip()
+                visible_after = addon.painel_anatomia.displayed_coordinates(lab, bpy.context)
+                changed = int(np.count_nonzero(np.linalg.norm(visible_after - visible_before, axis=1) > 1e-6))
+                if (volume_test == {"FINISHED"}) != bool(changed):
+                    raise RuntimeError("Resultado de volume 0,931 diverge da malha visivel")
+                status["volume_0931"] = {"resultado": sorted(volume_test), "vertices_visiveis": changed,
+                                          "mensagem": volume_message}
+                if changed:
+                    bpy.ops.fuga.apply_breast_anatomy_v067(neutral=True)
+                lab_before = preserved_state(lab, human)[0]
+                human.hide_set(False)
+                human.hide_viewport = False
+                human.select_set(True)
+                bpy.context.view_layer.objects.active = human
+                human_before = addon.painel_anatomia.displayed_coordinates(human, bpy.context)
+                settings.volume = 0.65
+                settings.firmeza = 0.4
+                settings.projecao = 0.2
+                selected = bpy.ops.fuga.apply_breast_anatomy_v067()
+                human_after = addon.painel_anatomia.displayed_coordinates(human, bpy.context)
+                if (selected != {"FINISHED"} or np.array_equal(human_before, human_after)
+                        or preserved_state(lab, human)[0] != lab_before):
+                    raise RuntimeError("A selecao de Human nao foi respeitada")
+                status["selecao_human_validada"] = True
             status["controles_mamarios_testados"] = len(addon.painel_anatomia.FIELDS)
         if mode == "install":
             bpy.ops.wm.save_userpref()

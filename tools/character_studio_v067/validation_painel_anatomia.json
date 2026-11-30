@@ -2,9 +2,17 @@
   "aprovada": true,
   "perfil_dedicado": true,
   "preferencia_ja_ativa": true,
-  "sha256_zip": "9f33df2bbe1b9e2d5269128f55bb4562e9e0a1fc2ec61e9bb71cbb032dcf2d73",
+  "sha256_zip": "47bfb86789e5f96dc641693cd64467e08034fe2e2d1bf7022539b23242ae61ef",
   "aplicacao_e_restauracao": true,
   "assimetria_testada": true,
+  "volume_0931": {
+    "resultado": [
+      "CANCELLED"
+    ],
+    "vertices_visiveis": 0,
+    "mensagem": "Error: A configuração excede os limites do motor. Reduza os controles."
+  },
+  "selecao_human_validada": true,
   "controles_mamarios_testados": 12,
   "celulas_vinculadas": 491,
   "configuracoes": 33,
