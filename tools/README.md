@@ -36,3 +36,7 @@ O cache operacional e o conversor precisam estar preparados na sessão antes do 
 | 6.7.5.6.3.2 | [Calibração sob demanda](blender/v067/construir_calibrador_demanda_v067.py) | [Demanda](evidencias/v067/calibracao_demanda.txt) |
 | 6.7.5.6.3.3.1 | [Auditoria matemática](blender/v067/auditar_saturacao_continua_v067.py) | [Saturação matemática](evidencias/v067/auditoria_saturacao.txt) |
 | 6.7.5.6.3.3.2 | [Comparação geométrica](blender/v067/validar_saturacao_geometrica_v067.py) | [Saturação geométrica](evidencias/v067/saturacao_geometrica.txt) |
+
+## Character Studio V0.6.7
+
+O [carregador, o add-on e o procedimento de restauração](character_studio_v067/README.md) registram a recuperação do laboratório no Blender 5.2.3 LTS. A execução usa a cópia local da cena e o snapshot correspondente.

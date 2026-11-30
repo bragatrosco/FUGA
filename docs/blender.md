@@ -23,3 +23,7 @@ O laboratório usa Blender, `bpy`, NumPy, `bpy.app.driver_namespace`, `Human` e 
 As cinco verificações registraram **246 shape keys preservadas**, com geometria e arquivos intactos. A alternativa racional é `S(t,L)=L*t/(L+(1-L)*t)` para intensidade absoluta e limite positivos, com tratamento dos extremos. Ela foi validada nas trajetórias amostradas. A continuidade entre trajetórias, a promoção da saturação experimental ao motor operacional e a vinculação à interface do addon ainda exigem evidência.
 
 Os [scripts recuperados e resultados globais](../tools/README.md#laboratório-blender-v067) preservam a ordem, as dependências de sessão e a evidência de cada execução.
+
+## Restauração final do Character Studio V0.6.7
+
+A recuperação de 30/11/2026 reconstruiu a shape key temporária do laboratório em uma cópia de produção. O visualizador legado aplicou as 33 configurações e passou pelo teste de encerramento. A ativação do add-on no perfil dedicado permaneceu válida ao iniciar outro processo do Blender 5.2.3 LTS. Consulte o [código e o procedimento de retomada](../tools/character_studio_v067/README.md).

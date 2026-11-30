@@ -13,3 +13,9 @@
 | 28/11/2026 | Criação do histórico Git e consolidação de documentação, roteiro, ferramentas recuperadas e evidências. |
 
 A numeração **V0.6.7** refere-se ao Character Studio. A numeração **V1.1.2** refere-se ao Facial Studio. A importação documental possui seu próprio histórico Git.
+
+## 30/11/2026 — Character Studio V0.6.7
+
+- Shape key temporária reconstruída na cópia do laboratório.
+- Validadas 33 configurações históricas, retorno ao estado neutro e persistência da ativação do add-on.
+- Código e instruções em [Character Studio V0.6.7](tools/character_studio_v067/README.md).
