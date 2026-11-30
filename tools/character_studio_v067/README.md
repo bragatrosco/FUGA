@@ -22,4 +22,4 @@ Na cópia final, a shape key preexistente `FUGA_V067_Assimetria_Anatomica` ficou
 
 O perfil do projeto carrega os painéis originais V0.6.6 em conjunto com a extensão V0.6.7. O painel **Anatomia mamária** oferece 12 controles de forma e tórax e seis de assimetria. Os operadores usam as transações recuperadas, com validação geométrica e restauração de referência. A configuração testada alterou somente o laboratório e preservou o objeto `Human`.
 
-Para remontar o ZIP final, reúna os três módulos da instalação original local em `studio_original` (`__init__.py`, `cilios.py` e `sobrancelhas.py`). O inicializador instala os dois módulos no perfil dedicado e abre a aba **FUGA**.
+Para remontar o ZIP final, reúna os três módulos da instalação original local em `studio_original` (`__init__.py`, `cilios.py` e `sobrancelhas.py`). O inicializador instala os dois módulos no perfil dedicado e abre a barra lateral, onde fica a aba **FUGA**.

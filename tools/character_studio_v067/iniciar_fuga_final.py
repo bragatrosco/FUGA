@@ -62,10 +62,7 @@ def show_panel(lab, status, status_path):
     from math import pi
     from mathutils import Euler, Vector
 
-    remaining = 12
-
     def show():
-        nonlocal remaining
         window = bpy.context.window
         if window is None:
             return None
@@ -77,13 +74,6 @@ def show_panel(lab, status, status_path):
             area.type = "VIEW_3D"
         space = area.spaces.active
         space.show_region_ui = True
-        region = next((item for item in area.regions if item.type == "UI"), None)
-        if region is not None:
-            try:
-                region.active_panel_category = "FUGA"
-            except (TypeError, RuntimeError):
-                remaining -= 1
-                return 0.2 if remaining else None
         view = space.region_3d
         view.view_rotation = Euler((pi / 2, 0, 0)).to_quaternion()
         view.view_location = lab.matrix_world @ (
@@ -92,7 +82,7 @@ def show_panel(lab, status, status_path):
         view.view_distance = 2.7
         view.view_perspective = "ORTHO"
         area.tag_redraw()
-        status["aba_fuga_aberta"] = region is not None and region.active_panel_category == "FUGA"
+        status["barra_lateral_aberta"] = space.show_region_ui
         write_json(status_path, status)
         return None
 
